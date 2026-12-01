@@ -83,12 +83,12 @@ def core_table():
             else:
                 transformed_row = transform_data(row)
 
-                if row["Video_ID"] in table_video_ids:
-                    insert_rows(cur, conn, schema, transformed_row)
-
-                else:
+                if transformed_row["Video_ID"] in table_video_ids:
                     update_rows(cur, conn, schema, transformed_row)
 
+                else:
+                    insert_rows(cur, conn, schema, transformed_row)
+                    
         ids_to_delete = set(table_video_ids) - current_video_ids
 
         if ids_to_delete:
