@@ -84,3 +84,16 @@ Các lần lấy dữ liệu tiếp theo sẽ thực hiện upserts giá trị c
 ---
 
 ## 5. EOrchestration – Apache Airflow
+
+Pipeline gồm 3 DAG chính:
+
+1️⃣ produce_json
+
+- Extract dữ liệu từ YouTube API
+- Lưu raw JSON file
+
+2️⃣ update_db
+
+- Parse JSON
+- Load vào staging
+- Transform & upsert sang core

@@ -73,6 +73,7 @@ def update_rows(cur, conn, schema, row):
         logger.error(f"Error updating row with Video_ID: {row[video_id]} in {schema}.{table}! - {e}")
         raise e
 
+
 def delete_rows(cur, conn, schema, ids_to_delete):
     try:
         ids_to_delete = f"""({', '.join(f"'{id}'" for id in ids_to_delete)})"""
