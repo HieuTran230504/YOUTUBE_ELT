@@ -97,3 +97,17 @@ Pipeline gồm 3 DAG chính:
 - Parse JSON
 - Load vào staging
 - Transform & upsert sang core
+
+3️⃣ data_quality
+
+- Kiểm tra:
+  - Null values
+  - Duplicate primary key
+  - Negative metrics
+  - Schema validation
+
+DAG được thiết kế theo dependency chain (TriggerDagRunOperator) đảm bảo thứ tự thực thi đúng.
+
+---
+
+## 6. Data Quality and Testing
