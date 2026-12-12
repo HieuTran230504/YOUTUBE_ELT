@@ -111,3 +111,16 @@ DAG được thiết kế theo dependency chain (TriggerDagRunOperator) đảm b
 ---
 
 ## 6. Data Quality and Testing
+
+🔹 Unit Testing – pytest
+
+- Tested API extraction logic: verified that requests to the YouTube API are built correctly and that the response is parsed into the expected fields
+- Tested transformation functions: verified that raw JSON is cleaned, typed, and mapped to the target schema correctly
+- Mocked API responses: simulated YouTube API payloads (valid, empty, and malformed) so tests run offline and do not consume API quota
+
+🔹 Data Quality – SODA Core
+
+- No duplicate video_id: ensured each video appears only once in the table
+- No NULL in required columns: ensured key fields such as video_id and title are always populated
+- Metrics >= 0: ensured view, like, and comment counts are never negative
+- Record count validation: ensured each load returns the expected number of rows and is not empty
